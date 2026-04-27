@@ -1,40 +1,58 @@
 # Credit Default Logistic Regression
 
 ## Overview
-This repository is reserved for a credit-default classification project using logistic regression. No analysis files are currently committed, so the README documents what an employer-ready version should contain and avoids inventing results that are not present in the repository.
+This project models credit-card default risk using interpretable logistic regression workflows in R. The repository includes rendered HTML artifacts for both the detailed analysis and a polished report, giving reviewers context on preprocessing, model design, validation, and performance interpretation without committing raw data.
 
 ## Problem Statement
-Model the probability of credit default from borrower or account-level features, then evaluate whether the model can support risk screening, threshold selection, and interpretable decision-making.
+Predict whether a credit-card account will default using customer attributes, credit limit, repayment history, bill statements, and payment behavior, then evaluate whether logistic-regression variants produce useful and well-calibrated risk scores.
 
 ## Key Features
-- Placeholder structure for a binary classification workflow.
-- Intended emphasis on interpretable logistic regression, model diagnostics, and classification metrics.
-- Safe repository setup for local data paths and ignored environment files.
+- Stratified split of 30,000 accounts into 20,000 training observations and 10,000 held-out test observations.
+- Interpretable recoding of gender, education, and marital-status predictors.
+- Baseline logistic regression using credit limit, age, and categorical customer attributes.
+- Calibration, ROC, fitted-probability histograms, and held-out test metrics.
+- PCA on payment-behavior variables to summarize repayment, billing, and payment history.
+- Updated logistic regression with retained principal components.
+- SMOTE workflow with `over_ratio` tuning at 0.5, 0.75, and 1.0 using ROC AUC.
 
 ## Data Source
-No data source is committed yet. Before publishing as a finished portfolio project, add the data source name, access notes, target definition, feature dictionary, and any privacy restrictions.
+The project uses a course-provided credit-card default dataset with 30,000 account-level observations. Raw data is not committed; the repository is intended to share the modeling workflow and report artifacts only. If you have authorized access to the data, copy `.Renviron.example` to `.Renviron` and point `CREDIT_DEFAULT_CSV` to your local CSV.
 
 ## Methods and Tools
-- Intended method: logistic regression for credit-default classification.
-- Recommended tools: R or Python, data cleaning, train/test split or resampling, ROC-AUC, confusion matrix, calibration, and threshold analysis.
+- R, Quarto/R Markdown rendered to HTML
+- `tidyverse`, `tidymodels`, `themis`, `janitor`, `probably`, `forcats`, `tidytext`, `knitr`, `kableExtra`
+- Logistic regression, recipe-based preprocessing, PCA, SMOTE, ROC AUC, calibration, Brier score, sensitivity, specificity, accuracy, and Cohen's Kappa
 
 ## How to Run Locally
-This repository does not currently include runnable code.
+Open the rendered HTML files directly in a browser for review:
 
-When code is added, a typical R setup would be:
+- `Report_DA3.html`
+- `DA3.html`
+
+The original source notebook/script is not currently committed. If you add the source later, install the R packages below and configure the local data path through `.Renviron`.
 
 ```r
 install.packages(c(
-  "tidyverse", "tidymodels", "yardstick", "pROC", "broom"
+  "tidyverse", "tidymodels", "themis", "janitor", "probably",
+  "forcats", "tidytext", "knitr", "kableExtra"
 ))
 ```
 
 ## Required Packages
-No packages are required until code is committed. If this remains an R project, document package installation in this section or add an `renv.lock` file.
+- `tidyverse`
+- `tidymodels`
+- `themis`
+- `janitor`
+- `probably`
+- `dplyr`
+- `forcats`
+- `tidytext`
+- `knitr`
+- `kableExtra`
 
 ## Main Files to Review
-- No analysis files are currently committed.
-- Add a source notebook/script, rendered report, model evaluation table, and data dictionary before portfolio publication.
+- `Report_DA3.html`: polished final report for quick review.
+- `DA3.html`: detailed rendered analysis with code, prompts, plots, and outputs.
 - `.Renviron.example` provides a placeholder data path for a future local CSV.
 
 ## Screenshots
@@ -45,12 +63,12 @@ Screenshots are not committed yet. Suggested additions:
 - `screenshots/feature-effects.png`
 
 ## Limitations
-- The repository is currently a scaffold only.
-- There is no committed model, report, data source, or evaluation artifact.
-- Future work should clearly distinguish public, simulated, and private credit data.
+- Raw data is not committed.
+- The original `.qmd`, `.Rmd`, or notebook source file is not currently committed; code is reviewable through the rendered `DA3.html` output.
+- Rendered HTML artifacts can be large because plots and dependencies are embedded.
 
 ## Future Improvements
-- Add the final logistic regression analysis and rendered report.
-- Document class balance, missingness handling, and model assumptions.
-- Add threshold-selection discussion tied to business costs.
-- Add screenshots and a concise executive summary.
+- Add the original source notebook/script if available.
+- Add a data dictionary for the credit-card default fields.
+- Add screenshots from the ROC, calibration, and PCA sections.
+- Add a PDF export of the polished report for easier recruiter viewing.
