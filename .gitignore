@@ -1,0 +1,38 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local environment files
+.env
+.env.*
+!.env.example
+.Renviron
+.Rprofile
+
+# R session and RStudio files
+.Rhistory
+.RData
+.RDataTmp
+.Rproj.user/
+
+# Python and Jupyter files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Caches and temporary files
+cache/
+.cache/
+*_cache/
+__cache__/
+tmp/
+temp/
+*.tmp
+*.bak
+*.log
+
+# Rendered intermediates
+*_files/
+*.utf8.md
+*.knit.md
+.quarto/

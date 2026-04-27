@@ -1,0 +1,2 @@
+# Placeholder paths only. Copy this file to .Renviron and update locally.
+CREDIT_DEFAULT_CSV=./data/credit_default.csv
